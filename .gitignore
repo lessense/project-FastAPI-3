@@ -3,4 +3,11 @@ __pycache__/
 *.pyc
 .idea/
 .envtypenano
-sqlite.db
+sqlite.db"__pycache__/" 
+"*.pyc" 
+"*.db" 
+"*.sqlite3" 
+".env" 
+".idea/" 
+"venv/" 
+"alembic/__pycache__/" 
