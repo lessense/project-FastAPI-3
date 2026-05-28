@@ -2,6 +2,7 @@ from datetime import datetime
 from sqlalchemy import String, Text, Boolean, DateTime, ForeignKey
 from sqlalchemy.orm import Mapped, mapped_column
 from .base import Base
+from typing import Optional
 
 
 class Post(Base):
@@ -11,7 +12,7 @@ class Post(Base):
 
     title: Mapped[str] = mapped_column(String(256), nullable=False)
     text: Mapped[str] = mapped_column(Text, nullable=False)
-    image: Mapped[str | None] = mapped_column(String(500), nullable=True)
+    image: Mapped[Optional[str]] = mapped_column(String(500), nullable=True)
 
     pub_date: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
     is_published: Mapped[bool] = mapped_column(Boolean, default=True)
@@ -21,10 +22,10 @@ class Post(Base):
     author_id: Mapped[int] = mapped_column(
         ForeignKey("users.id", ondelete="CASCADE"), nullable=False
     )
-    category_id: Mapped[int | None] = mapped_column(
+    category_id: Mapped[Optional[int]] = mapped_column(
         ForeignKey("categories.id", ondelete="SET NULL"), nullable=True
     )
-    location_id: Mapped[int | None] = mapped_column(
+    location_id: Mapped[Optional[int]] = mapped_column(
         ForeignKey("locations.id", ondelete="SET NULL"), nullable=True
     )
 
